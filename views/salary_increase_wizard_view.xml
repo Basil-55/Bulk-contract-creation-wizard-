@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salary_increase_wizard" model="ir.ui.view">
+        <field name="name">salary.increase.wizard.form</field>
+        <field name="model">salary.increase.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Mass Salary Increase">
+                <group>
+                    <group>
+                        <field name="new_start_date" required="1"/>
+                        <field name="new_wage" required="1"/>
+                        <field name="old_end_date"/>
+                    </group>
+                    <group>
+                        <field name="employee_ids" widget="many2many_tags" 
+                               options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_create_new_contracts" 
+                            string="Create New Contracts" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
+
